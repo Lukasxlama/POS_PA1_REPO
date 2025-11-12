@@ -1,0 +1,30 @@
+﻿<Window x:Class="WpfChatClient.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfChatClient"
+        mc:Ignorable="d"
+        Title="LoginWindow" Height="450" Width="800">
+    <Grid>
+        <Border CornerRadius="10" Padding="20" Background="White" Margin="20" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="330">
+                <TextBlock Name="header" Text="Login" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Username:" Margin="0,5,0,2"/>
+                <TextBox Name="UsernameBox" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Password:" Margin="0,5,0,2"/>
+                <PasswordBox Name="PasswordBox" Margin="0,0,0,10"/>
+
+                <TextBlock Name="repeatLabel" Text="Repeat Password:" Margin="0,5,0,2" Visibility="Collapsed"/>
+                <PasswordBox Name="PasswordRepeatBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+                <Button Name="actionButton" Content="Login" IsDefault="True" Margin="0,10,0,5" Background="#007ACC" Foreground="White" Padding="5"/>
+
+                <TextBlock Text="Don't have an account?" HorizontalAlignment="Center" Margin="0,10,0,2" Name="extraText"/>
+                <Button Name="switchButton" Content="→ Register" Click="SwitchButton_Click" Background="Transparent" Foreground="#007ACC" BorderBrush="Transparent"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

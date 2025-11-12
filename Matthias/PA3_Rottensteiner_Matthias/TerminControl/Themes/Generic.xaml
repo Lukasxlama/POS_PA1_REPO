@@ -1,0 +1,21 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TerminControl">
+    <Style TargetType="{x:Type local:TerminControl}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:TerminControl}">
+                    <DockPanel x:Name="container">
+                        <TextBlock x:Name="dateAndTime" Margin="0 0 10 0"
+                                   Text="{Binding dateAndTime, RelativeSource={RelativeSource TemplatedParent}}"></TextBlock>
+                        <TextBlock x:Name="title" Margin="0 0 10 0"
+                                   Text="{Binding title, RelativeSource={RelativeSource TemplatedParent}}"></TextBlock>
+                        <TextBlock x:Name="description" Margin="0 0 10 0"
+                                   Text="{Binding description, RelativeSource={RelativeSource TemplatedParent}}"></TextBlock>
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

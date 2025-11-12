@@ -1,0 +1,59 @@
+﻿<Fluent:RibbonWindow x:Class="WpfWordPad.MainWindow"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:Fluent="urn:fluent-ribbon"
+                     Title="WpfWordPad"
+                     Width="800"
+                     Height="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Fluent:Ribbon Grid.Row="0">
+            <!--Backstage-->
+            <Fluent:Ribbon.Menu>
+                <Fluent:Backstage>
+                    <Fluent:BackstageTabControl>
+                        <Fluent:Button Header="New" Click="Button_Click"/>
+                        <Fluent:Button Header="Save" Click="btnSave_Click"/>
+                        <Fluent:Button Header="Open" Click="btnOpen_Click"/>
+                    </Fluent:BackstageTabControl>
+                </Fluent:Backstage>
+            </Fluent:Ribbon.Menu>
+
+            <Fluent:RibbonTabItem Header="Home">
+                <Fluent:RibbonGroupBox Header="Format">
+                    <RibbonButton x:Name="btnBold" Label="Bold" CommandTarget="{Binding ElementName=textfield}" Command="EditingCommands.ToggleBold"/>
+                    <RibbonButton x:Name="btnItalic" Label="Italic" CommandTarget="{Binding ElementName=textfield}" Command="EditingCommands.ToggleItalic"/>
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Size">
+                    <RibbonButton x:Name="btnSizeUp" Label="Increase" CommandTarget="{Binding ElementName=textfield}" Command="EditingCommands.IncreaseFontSize"/>
+                    <RibbonButton x:Name="btnSizeDown" Label="Decrease" CommandTarget="{Binding ElementName=textfield}" Command="EditingCommands.DecreaseFontSize"/>
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="do">
+                        <RibbonButton x:Name="btnUndo" Label="Undo" CommandTarget="{Binding ElementName=textfield}" Command="ApplicationCommands.Undo"/>
+                    <RibbonButton x:Name="btnRedo" Label="Redo" CommandTarget="{Binding ElementName=textfield}" Command="ApplicationCommands.Redo"/>
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Cut/Copy/Paste">
+                    <RibbonButton x:Name="btnCopy" Label="Copy" CommandTarget="{Binding ElementName=textfield}" Command="ApplicationCommands.Copy"/>
+                    <RibbonButton x:Name="btnCut" Label="Cut" CommandTarget="{Binding ElementName=textfield}" Command="ApplicationCommands.Cut"/>
+                    <RibbonButton x:Name="btnPaste" Label="Paste" CommandTarget="{Binding ElementName=textfield}" Command="ApplicationCommands.Paste"/>
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+        </Fluent:Ribbon>
+
+        <Grid Grid.Row="1">
+            <RichTextBox x:Name="textfield">
+                <FlowDocument>
+                    <Paragraph>
+                        This is flow content and you can
+                        <Bold>edit me!</Bold>
+                    </Paragraph>
+                </FlowDocument>
+            </RichTextBox>
+
+        </Grid>
+    </Grid>
+</Fluent:RibbonWindow>

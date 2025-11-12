@@ -1,0 +1,28 @@
+﻿<Window x:Class="WaldwunderApp.NewWonder"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WaldwunderApp"
+        mc:Ignorable="d"
+        Title="NewWonder" Height="450" Width="800">
+
+    <StackPanel>
+        <Label>Name:</Label>
+        <TextBox x:Name="NameField" Width="200"/>
+        <Label>Type:</Label>
+        <TextBox x:Name="TypeField" Width="200"/>
+        <Label>Location:</Label>
+        <UniformGrid Columns="2">
+            <Label>Latitude:</Label>
+            <Label>Longitude:</Label>
+            <TextBox x:Name="LatField" Width="100"/>
+            <TextBox x:Name="LonField" Width="100"/>
+        </UniformGrid>
+        <Label>Describtion:</Label>
+        <TextBox x:Name="DescribtionField" Width="200" Height="100" TextWrapping="Wrap"/>
+        <Button>Select Images</Button>
+        <Label>Images:</Label>
+        <TextBlock x:Name="imagePathsBlock"></TextBlock>
+    </StackPanel>
+</Window>

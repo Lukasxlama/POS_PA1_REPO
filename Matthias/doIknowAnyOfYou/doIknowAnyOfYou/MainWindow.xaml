@@ -1,0 +1,38 @@
+﻿<Window x:Class="doIknowAnyOfYou.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:doIknowAnyOfYou"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Left" MinWidth="200">
+            <Button Click="Login_Click">Log in</Button>
+            <ListBox x:Name="servers"
+             ItemsSource="{Binding Guilds}"
+             SelectedItem="{Binding SelectedGuild, Mode=TwoWay}"
+             Margin="10"
+             BorderThickness="1"
+             BorderBrush="LightGray"
+             Background="White"
+             HorizontalContentAlignment="Stretch"
+             ScrollViewer.VerticalScrollBarVisibility="Auto" 
+             SelectionChanged="servers_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Image Width="32" Height="32" Margin="0,0,10,0"
+                           Source="{Binding IconUrl}" />
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <StackPanel>
+            
+        </StackPanel>
+    </DockPanel>
+</Window>

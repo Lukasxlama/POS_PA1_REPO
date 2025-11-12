@@ -1,0 +1,43 @@
+﻿<Window x:Class="WpfTravelingSalesman.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfTravelingSalesman"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="2*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel  Grid.Column="0">
+            <UniformGrid>
+                <Button x:Name="StartButton" Content="Start Genetic" Click="Start_Click"></Button>
+                <Button x:Name="Start2Button" Content="Start MST" Click="Start2Button_Click"></Button>
+            </UniformGrid>
+            <UniformGrid>
+                <TextBlock>Path Start:</TextBlock>
+                <TextBlock Name="pathStart"></TextBlock>
+            </UniformGrid>
+            <UniformGrid>
+                <TextBlock><Run Text="Path lenght:"/></TextBlock>
+                <TextBlock x:Name="lengthText"/>
+            </UniformGrid>
+            <TextBlock x:Name="foundText" ></TextBlock>
+            <TextBlock TextWrapping="Wrap" Text="TextBlock"/>
+            <TextBlock TextWrapping="Wrap" Text="Display path:"/>
+            <ComboBox Name="pahtChoice" SelectionChanged="pahtChoice_SelectionChanged">
+            </ComboBox>
+
+
+        </StackPanel>
+        <Viewbox Stretch="Uniform" Grid.Column="1">
+            <Canvas x:Name="Map" Width="1257"  Height="1514" MouseDown="Map_MouseDown">
+                <Canvas.Background>
+                    <ImageBrush ImageSource="/DACH.png"/>
+                </Canvas.Background>
+            </Canvas>
+        </Viewbox>
+    </Grid>
+</Window>

@@ -1,0 +1,78 @@
+﻿<Window x:Class="WpfChatClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfChatClient"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <!-- Menu für oben, logout, join new chat, leave whatever -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Settings"></MenuItem>
+            <MenuItem Header="Logout" Click="Logout_Click"></MenuItem>
+            <MenuItem Header="Join"></MenuItem>
+            <MenuItem Header="Leave"></MenuItem>
+        </Menu>
+
+        <!-- This will contain all the chats you are currently in, maybe have a choice for either groups or privat chat at the top -->
+        <StackPanel DockPanel.Dock="Left">
+            <ToggleButton>Private/Groups</ToggleButton>
+            <TabControl ItemsSource="{Binding ChatRooms}"
+            TabStripPlacement="Left"
+            Margin="0,0,0,10"
+                        Name="Rooms" SelectionChanged="Rooms_SelectionChanged">
+
+                <!-- how the tab header looks -->
+                <TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}" Padding="8,4"/>
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+            </TabControl>
+        </StackPanel>
+
+
+
+        <!-- this actually contains the listbox to display messages of the current group chat, and a box to type messages and send them-->
+        <DockPanel>
+
+            <!-- this should be at the bottom, so the listbox can have all space above-->
+            <Grid DockPanel.Dock="Bottom" Margin="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0"
+             Margin="0,0,4,0"
+             AcceptsReturn="True"
+             TextWrapping="Wrap"
+             VerticalAlignment="Center"
+                         Name="messageBox"/>
+
+                <Button Grid.Column="1"
+            Content="➤"          
+                    FontSize="14"
+            Padding="8,0"
+            VerticalAlignment="Center"
+                        Click="Send_Button_Click"
+                        IsDefault="True"/>
+            </Grid>
+
+            <!-- this should be the listbox that displays the messages of the current group chat -->
+            <ListBox Name="lstMessages" Margin="5" ItemsSource="{Binding ChatMessages}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <GroupBox Margin="5" Background="{Binding Color}">
+                            <GroupBox.Header>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                            </GroupBox.Header>
+                            <TextBlock Text="{Binding Content}" TextWrapping="Wrap" Margin="5"/>
+                        </GroupBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </DockPanel>
+</Window>

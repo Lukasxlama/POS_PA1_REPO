@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="background.png" />
+    <None Remove="images\Ahornriesen1.jpg" />
+    <None Remove="images\Ahornriesen2.jpg" />
+    <None Remove="images\Ahornriesen3.jpg" />
+    <None Remove="images\Asketenwald1.jpg" />
+    <None Remove="images\Asketenwald2.jpg" />
+    <None Remove="images\Bergsturzwald1.jpg" />
+    <None Remove="images\Bergsturzwald2.jpg" />
+    <None Remove="images\Bergsturzwald3.jpg" />
+    <None Remove="images\Bergsturzwald4.jpg" />
+    <None Remove="images\Buchen-Kathedralen1.jpg" />
+    <None Remove="images\Buchen-Kathedralen2.jpg" />
+    <None Remove="images\Buchen-Kathedralen3.jpg" />
+    <None Remove="images\Dirndl-Wald1.jpg" />
+    <None Remove="images\Dirndl-Wald2.jpg" />
+    <None Remove="images\Dirndl-Wald3.jpg" />
+    <None Remove="images\Unterwasserwald1.jpg" />
+    <None Remove="images\Unterwasserwald2.jpg" />
+    <None Remove="images\Unterwasserwald3.jpg" />
+    <None Remove="images\Unterwasserwald4.jpg" />
+    <None Remove="images\Urige Steirer-Zirben1.jpg" />
+    <None Remove="images\Urige Steirer-Zirben2.jpg" />
+    <None Remove="images\Urige Steirer-Zirben3.jpg" />
+    <None Remove="images\Urige Steirer-Zirben4.jpg" />
+    <None Remove="images\Urige Steirer-Zirben5.jpg" />
+    <None Remove="images\Waldreich1.jpg" />
+    <None Remove="images\Waldreich2.jpg" />
+    <None Remove="images\Waldreich3.jpg" />
+    <None Remove="images\Waldreich4.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="linq2db" Version="5.4.1" />
+    <PackageReference Include="linq2db.SQLite" Version="5.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="background.png" />
+    <Resource Include="images\Ahornriesen1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\Ahornriesen2.jpg" />
+    <Resource Include="images\Ahornriesen3.jpg" />
+    <Resource Include="images\Asketenwald1.jpg" />
+    <Resource Include="images\Asketenwald2.jpg" />
+    <Resource Include="images\Bergsturzwald1.jpg" />
+    <Resource Include="images\Bergsturzwald2.jpg" />
+    <Resource Include="images\Bergsturzwald3.jpg" />
+    <Resource Include="images\Bergsturzwald4.jpg" />
+    <Resource Include="images\Buchen-Kathedralen1.jpg" />
+    <Resource Include="images\Buchen-Kathedralen2.jpg" />
+    <Resource Include="images\Buchen-Kathedralen3.jpg" />
+    <Resource Include="images\Dirndl-Wald1.jpg" />
+    <Resource Include="images\Dirndl-Wald3.jpg" />
+    <Resource Include="images\Unterwasserwald1.jpg" />
+    <Resource Include="images\Unterwasserwald2.jpg" />
+    <Resource Include="images\Unterwasserwald3.jpg" />
+    <Resource Include="images\Unterwasserwald4.jpg" />
+    <Resource Include="images\Urige Steirer-Zirben1.jpg" />
+    <Resource Include="images\Urige Steirer-Zirben2.jpg" />
+    <Resource Include="images\Urige Steirer-Zirben3.jpg" />
+    <Resource Include="images\Urige Steirer-Zirben4.jpg" />
+    <Resource Include="images\Urige Steirer-Zirben5.jpg" />
+    <Resource Include="images\Waldreich1.jpg" />
+    <Resource Include="images\Waldreich2.jpg" />
+    <Resource Include="images\Waldreich3.jpg" />
+    <Resource Include="images\Waldreich4.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Waldwunder.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

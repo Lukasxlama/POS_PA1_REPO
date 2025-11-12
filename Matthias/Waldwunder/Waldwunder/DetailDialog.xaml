@@ -1,0 +1,33 @@
+﻿<Window x:Class="WaldwunderApp.DetailDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WaldwunderApp"
+        mc:Ignorable="d"
+        Title="DetailDialog" Height="450" Width="800">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Left">
+            <Label Content="{Binding Wunder.Name}" />
+            <TextBlock Text="{Binding Wunder.Description}" TextWrapping="Wrap" MaxWidth="300px"></TextBlock>
+            
+            <Label Content="Location:" />
+            <UniformGrid Columns="2">
+                <Label Content="Latitude:" />
+                <Label Content="Longitude:" />
+                <TextBlock Text="{Binding Wunder.Latitude}" />
+                <TextBlock Text="{Binding Wunder.Longitude}" />
+            </UniformGrid>
+            <Label Content="Type:" />
+            <Label Content="{Binding Wunder.Type}"></Label>
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Images}">
+            <!-- Define how each item should be displayed using a DataTemplate -->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Image Source="{Binding}" Width="100" Height="100" Margin="10"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

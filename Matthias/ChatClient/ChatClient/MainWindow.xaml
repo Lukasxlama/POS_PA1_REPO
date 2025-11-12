@@ -1,0 +1,35 @@
+﻿<Window x:Class="ChatClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ChatClient"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Left">
+            <UniformGrid>
+            <Label>I am Client named. . . </Label>
+                <TextBox Name="txtName" 
+                 Width="100" 
+                 Margin="5"></TextBox>
+            </UniformGrid>
+            <TextBox Name="txtMessage" Width="200" Margin="5" />
+            <Button Click="Button_Click">Send</Button>
+            <Label>I am Status Message Box</Label>
+            <ListBox Name="lstDebug" Margin="5" ItemsSource="{Binding DebugMessages}" />
+        </StackPanel>
+        <ListBox Name="lstMessages" Margin="5" ItemsSource="{Binding ChatMessages}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <GroupBox Margin="5" Background="{Binding color}">
+                        <GroupBox.Header>
+                            <TextBlock Text="{Binding name}" FontWeight="Bold" />
+                        </GroupBox.Header>
+                        <TextBlock Text="{Binding message}" TextWrapping="Wrap" Margin="5"/>
+                    </GroupBox>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

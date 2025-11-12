@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "WpfChatClient\\WpfChatClient.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WpfChatServer\\WpfChatServer.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+﻿<Window x:Class="Videoplayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Videoplayer"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <UniformGrid DockPanel.Dock="Bottom" Name="controls">
+            <Button Name="play" Click="play_Click" >Play</Button>
+            <Button Name="pause" Click="pause_Click">Pause</Button>
+            <Button Name="stop" Click="stop_Click" >Stop</Button>
+            <Button Name="next" Click="next_Click">Next</Button>
+            <Button Name="previous" Click="previous_Click">Previous</Button>
+            <Button Name="mute" Click="mute_Click">Mute</Button>
+            <Button Name="hideHistory" Click="hideHistory_Click"> Hide History</Button>
+            <Button Name="hidePlaylist" Click="hidePlaylist_Click">Hide Playlist</Button>
+            <Button Name="add" Click="add_Click">Add Video(s)</Button>
+        </UniformGrid>
+        <ListBox DockPanel.Dock="Right" Name="playlist" SelectionChanged="playlist_SelectionChanged" DisplayMemberPath="FileName">
+
+        </ListBox>
+        <ListBox DockPanel.Dock="Left" Name="history" DisplayMemberPath="FileName" SelectionChanged="history_SelectionChanged">
+
+        </ListBox>
+
+        <MediaElement LoadedBehavior="Manual" Name="video" MediaEnded="video_MediaEnded" ></MediaElement>
+
+    </DockPanel>
+</Window>
